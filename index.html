@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Learning Quiz</h1>
+            <button id="edit-mode-btn" class="icon-btn" aria-label="Edit Questions">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </button>
+        </header>
+
+        <main>
+            <!-- Welcome Screen -->
+            <section id="start-screen" class="screen active">
+                <div class="card">
+                    <h2>Welcome to the Quiz</h2>
+                    <p>Test your knowledge with 20 questions.</p>
+                    <button id="start-btn" class="primary-btn">Start Quiz</button>
+                </div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quiz-screen" class="screen hidden">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="card question-card">
+                    <div class="question-header">
+                        <span id="question-number">Question 1/20</span>
+                        <span id="score-display">Score: 0</span>
+                    </div>
+                    <h2 id="question-text">Question goes here?</h2>
+                    <div id="options-container" class="options-grid">
+                        <!-- Options will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Screen -->
+            <section id="result-screen" class="screen hidden">
+                <div class="card result-card">
+                    <h2>Quiz Completed!</h2>
+                    <div class="score-circle">
+                        <span id="final-percentage">0%</span>
+                    </div>
+                    <p id="final-score-text">You got 0 out of 20 correct.</p>
+                    <div class="result-actions">
+                        <button id="restart-btn" class="primary-btn">Try Again</button>
+                        <button id="home-btn" class="secondary-btn">Home</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Editor Screen -->
+            <section id="editor-screen" class="screen hidden">
+                <div class="card editor-card">
+                    <div class="editor-header">
+                        <h2>Edit Questions</h2>
+                        <button id="close-editor-btn" class="secondary-btn">Close</button>
+                    </div>
+                    <div id="questions-list" class="questions-list">
+                        <!-- Questions list for editing -->
+                    </div>
+                    <button id="add-question-btn" class="primary-btn full-width">+ Add New Question</button>
+                    <div class="editor-actions">
+                        <button id="save-questions-btn" class="primary-btn">Save Changes</button>
+                        <button id="reset-defaults-btn" class="danger-btn">Reset to Defaults</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for editing a single question -->
+    <div id="question-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Edit Question</h3>
+            <div class="form-group">
+                <label for="edit-question-text">Question Text</label>
+                <textarea id="edit-question-text" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Options (Select the radio button for the correct answer)</label>
+                <div id="edit-options-list">
+                    <!-- Dynamic inputs for options -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-edit-btn" class="secondary-btn">Cancel</button>
+                <button id="save-single-question-btn" class="primary-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
